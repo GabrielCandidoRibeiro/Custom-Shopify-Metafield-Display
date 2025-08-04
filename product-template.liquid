@@ -1,0 +1,16 @@
+{% comment %}
+  Este é o código que exibe um aviso sobre o tamanho do produto.
+  Ele busca um metafield personalizado e o renderiza em uma tag <p>.
+{% endcomment %}
+
+
+{%- when 'variants' -%}
+    {%- render 'variant-picker', product:product, block:block, sectionId:section.id, product_form_id:product_form_id, sizeOptions:sizeOptions -%}
+    
+    {%- assign aviso_produto = product.metafields.custom.aviso_tamanho -%}
+
+    {%- if aviso_produto != blank -%}
+      <p class="form-notice">{{ aviso_produto }}</p>
+    {%- endif -%}
+
+    {%- if sizechartall -%}<a href="#sizechart" class="mfp sizelink" data-effect="mfp-zoom-in"><i class="at at-ruler"></i> {{ 'products.product.size_chart' | t}}</a>{%- endif -%}
